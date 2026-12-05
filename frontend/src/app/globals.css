@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-display: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html {
+  background-color: #030208;
+  color: #f4f7fb;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Quantum Eclipse Gradient Text */
+.text-aether-gradient {
+  background: linear-gradient(
+    110deg,
+    #f4f7fb 10%,
+    #00ffa3 42%,
+    #8b5cf6 74%,
+    #ff4d6d 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientFlow 7s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Interactive Spotlight Glass Card */
+.aether-glass {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(18, 14, 36, 0.48) 0%,
+    rgba(3, 2, 8, 0.78) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 247, 251, 0.08);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.aether-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 255, 163, 0.12),
+    rgba(139, 92, 246, 0.06) 45%,
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.aether-glass:hover {
+  border-color: rgba(0, 255, 163, 0.42);
+  transform: translateY(-3px);
+}
+
+.aether-glass:hover::before {
+  opacity: 1;
+}
